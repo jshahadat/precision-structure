@@ -16,26 +16,55 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const fn = () => setScrolled(window.scrollY > 60);
+    fn();
+    window.addEventListener("scroll", fn, { passive: true });
+    return () => window.removeEventListener("scroll", fn);
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
 
   const handleLink = (href: string) => {
     setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => {
+      document
+        .querySelector(href)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 10);
   };
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "bg-[#0d1621]/95 backdrop-blur-md shadow-xl py-3" : "py-5"
-        }`}
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 9999,
+          transition: "background 0.3s, box-shadow 0.3s",
+          background: "rgba(17,19,24,0.96)",
+          backdropFilter: scrolled ? "blur(12px)" : "none",
+          boxShadow: scrolled ? "0 1px 0 rgba(42,46,56,0.8)" : "none",
+        }}
         role="banner"
       >
-        <div className="max-w-[1200px] mx-auto px-6 flex items-center gap-6">
+        <div
+          style={{
+            maxWidth: 1280,
+            margin: "0 auto",
+            padding: "0 2rem",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            height: "4rem",
+          }}
+        >
           {/* Logo */}
           <a
             href="#home"
@@ -43,31 +72,24 @@ export default function Navbar() {
               e.preventDefault();
               handleLink("#home");
             }}
-            className="flex items-center gap-2 flex-shrink-0"
-            aria-label="Precision Structures & Interiors Home"
+            style={{ textDecoration: "none" }}
           >
-            <span className="text-2xl" style={{ color: "var(--gold)" }}>
-              ⬡
+            <span
+              style={{
+                fontFamily: "'Montserrat', sans-serif",
+                fontSize: "1.05rem",
+                fontWeight: 600,
+                letterSpacing: "0.02em",
+                color: "#EDE8DC",
+              }}
+            >
+              Precision <span style={{ color: "#D4AF37" }}>Structures</span> &
+              Interiors
             </span>
-            <div className="leading-tight">
-              <div className="font-display font-bold text-white text-[1rem]">
-                Precision
-              </div>
-              <div
-                className="text-[0.6rem] tracking-widest uppercase"
-                style={{ color: "var(--gold)" }}
-              >
-                Structures &amp; Interiors
-              </div>
-            </div>
           </a>
 
-          {/* Desktop Nav */}
-          <nav
-            className="hidden lg:flex items-center gap-1 ml-auto"
-            role="navigation"
-            aria-label="Main navigation"
-          >
+          {/* Desktop nav */}
+          <nav className="hidden md:flex items-center" style={{ gap: "2rem" }}>
             {links.map((l) => (
               <a
                 key={l.href}
@@ -76,72 +98,119 @@ export default function Navbar() {
                   e.preventDefault();
                   handleLink(l.href);
                 }}
-                className="text-[0.88rem] font-medium text-slate-400 hover:text-white px-3 py-2 rounded transition-colors duration-200"
+                style={{
+                  fontFamily: "'Montserrat', sans-serif",
+                  fontSize: "0.875rem",
+                  fontWeight: 500,
+                  color: "#6B7280",
+                  textDecoration: "none",
+                  transition: "color 0.3s",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "#D4AF37")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "#6B7280")}
               >
                 {l.label}
               </a>
             ))}
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                handleLink("#contact");
+              }}
+              style={{
+                background: "linear-gradient(135deg, #D4AF37 0%, #C9A96E 100%)",
+                color: "#111318",
+                fontFamily: "'Montserrat', sans-serif",
+                fontSize: "0.875rem",
+                fontWeight: 600,
+                padding: "8px 20px",
+                borderRadius: "4px",
+                textDecoration: "none",
+                transition: "opacity 0.25s",
+                display: "inline-block",
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
+              onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+            >
+              Get a Quote
+            </a>
           </nav>
-
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              handleLink("#contact");
-            }}
-            className="btn-gold hidden lg:inline-flex ml-2 text-sm"
-          >
-            Get a Quote
-          </a>
 
           {/* Hamburger */}
           <button
-            className="lg:hidden ml-auto p-2 text-white"
+            className="md:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            style={{
+              background: "none",
+              border: "none",
+              color: "#EDE8DC",
+              cursor: "pointer",
+              padding: 8,
+              zIndex: 10000,
+            }}
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </header>
 
-      {/* Mobile Menu */}
+      {/* Mobile drawer */}
       <div
-        className={`fixed inset-0 z-40 lg:hidden transition-transform duration-300 ${
-          mobileOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-        role="dialog"
-        aria-label="Mobile navigation"
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 9998,
+          background: "rgba(17,19,24,0.98)",
+          backdropFilter: "blur(16px)",
+          transform: mobileOpen ? "translateX(0)" : "translateX(-100%)",
+          transition: "transform 0.3s ease",
+          display: "flex",
+          flexDirection: "column",
+          paddingTop: 80,
+          paddingLeft: 24,
+          paddingRight: 24,
+          paddingBottom: 32,
+          overflowY: "auto",
+        }}
       >
-        <div className="absolute inset-0 bg-[#0d1621]/95 backdrop-blur-md pt-20 px-6 pb-8 flex flex-col">
-          <nav>
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleLink(l.href);
-                }}
-                className="block text-lg font-medium text-slate-300 hover:text-[#D4AF37] py-3 border-b border-white/10 transition-colors"
-              >
-                {l.label}
-              </a>
-            ))}
-          </nav>
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              handleLink("#contact");
-              setMobileOpen(false);
-            }}
-            className="btn-gold mt-6 justify-center"
-          >
-            Get a Quote
-          </a>
-        </div>
+        <nav>
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={(e) => {
+                e.preventDefault();
+                handleLink(l.href);
+              }}
+              style={{
+                display: "block",
+                padding: "1rem 0",
+                borderBottom: "1px solid rgba(42,46,56,0.8)",
+                fontFamily: "'Montserrat', sans-serif",
+                fontSize: "1.1rem",
+                fontWeight: 500,
+                color: "#EDE8DC",
+                textDecoration: "none",
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = "#D4AF37")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "#EDE8DC")}
+            >
+              {l.label}
+            </a>
+          ))}
+        </nav>
+        <a
+          href="#contact"
+          onClick={(e) => {
+            e.preventDefault();
+            handleLink("#contact");
+          }}
+          className="btn-gold mt-8 justify-center"
+        >
+          Get a Quote
+        </a>
       </div>
     </>
   );

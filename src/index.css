@@ -2,15 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Google Fonts loaded via index.html ── */
+
+/* ── Exact color tokens from original Lovable site ── */
 :root {
+  /* HSL-based (from original computed styles) */
+  --background: 220 10% 8%;
+  --foreground: 40 20% 92%;
+  --card: 220 10% 12%;
+  --card-foreground: 40 20% 92%;
+  --primary: 43 76% 55%;
+  --primary-foreground: 220 10% 8%;
+  --secondary: 220 8% 18%;
+  --muted: 220 8% 16%;
+  --muted-foreground: 220 8% 55%;
+  --border: 220 8% 20%;
+
+  /* Hex equivalents for direct use */
   --gold: #d4af37;
-  --gold-light: #e8cb6b;
-  --navy: #0d1621;
-  --navy-mid: #1a2332;
-  --navy-light: #222d3e;
+  --gold-light: #c9a96e;
+  --gold-dark: #b8942e;
+  --bg: #111318; /* hsl(220,10%,8%)  */
+  --bg-card: #191c23; /* hsl(220,10%,12%) */
+  --bg-card-2: #1c2028; /* hsl(220,10%,14%) */
+  --text: #ede8dc; /* hsl(40,20%,92%)  */
+  --text-muted: #6b7280; /* hsl(220,8%,55%)  */
+  --border-color: #2a2e38; /* hsl(220,8%,20%)  */
 }
 
-* {
+/* ── Reset ── */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -18,107 +41,157 @@
 html {
   scroll-behavior: smooth;
 }
+
 body {
-  font-family: "Inter", system-ui, sans-serif;
-  background: var(--navy);
-  color: #e2e8f0;
+  font-family: "Montserrat", "Inter", system-ui, sans-serif;
+  background-color: #111318;
+  color: #ede8dc;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  line-height: 1.6;
 }
 
+/* ── Component layer ── */
 @layer components {
+  /* Display / heading font */
   .font-display {
     font-family: "Playfair Display", Georgia, serif;
   }
 
+  /* Section label — gold uppercase tracking */
   .section-label {
-    @apply inline-block text-xs font-bold uppercase mb-3;
-    letter-spacing: 0.2em;
+    display: inline-block;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
     color: var(--gold);
+    margin-bottom: 0.75rem;
   }
 
+  /* Primary CTA button — gold gradient, dark text */
   .btn-gold {
-    background: var(--gold);
-    color: var(--navy);
-    @apply font-bold px-6 py-3 rounded cursor-pointer inline-flex items-center gap-2 text-sm no-underline whitespace-nowrap;
-    border: 2px solid var(--gold);
-    transition: all 0.3s ease;
-    font-family: "Inter", sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 24px;
+    background: linear-gradient(135deg, #d4af37 0%, #c9a96e 100%);
+    color: #111318;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
   }
   .btn-gold:hover {
-    background: var(--gold-light);
-    border-color: var(--gold-light);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.38);
+    opacity: 0.88;
+    transform: translateY(-1px);
   }
   .btn-gold:disabled {
-    opacity: 0.7;
+    opacity: 0.6;
     cursor: not-allowed;
     transform: none;
   }
 
+  /* Outline button */
   .btn-outline {
-    @apply bg-transparent text-white font-semibold px-5 py-3 rounded cursor-pointer inline-flex items-center gap-2 text-sm no-underline;
-    border: 1.5px solid rgba(255, 255, 255, 0.3);
-    transition: all 0.3s ease;
-    font-family: "Inter", sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    background: transparent;
+    color: #ede8dc;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 4px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      border-color 0.25s,
+      color 0.25s,
+      background 0.25s;
   }
   .btn-outline:hover {
     border-color: var(--gold);
     color: var(--gold);
-    background: rgba(212, 175, 55, 0.08);
+    background: rgba(212, 175, 55, 0.06);
   }
 
+  /* Form inputs */
   .form-input {
-    @apply w-full rounded px-4 py-3 text-white text-sm outline-none;
+    width: 100%;
     background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    font-family: "Inter", sans-serif;
-    transition:
-      border-color 0.3s ease,
-      background 0.3s ease;
+    border: 1px solid #2a2e38;
+    border-radius: 4px;
+    padding: 11px 14px;
+    color: #ede8dc;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.25s ease;
   }
   .form-input::placeholder {
-    color: #6b7280;
+    color: #4b5563;
   }
   .form-input:focus {
     border-color: var(--gold);
-    background: rgba(212, 175, 55, 0.04);
   }
   .form-input option {
-    background: var(--navy-mid);
+    background: #191c23;
   }
 
+  /* Scroll reveal */
   .reveal {
     opacity: 0;
-    transform: translateY(32px);
+    transform: translateY(28px);
     transition:
-      opacity 0.7s ease,
-      transform 0.7s ease;
+      opacity 0.65s ease,
+      transform 0.65s ease;
   }
   .reveal.visible {
     opacity: 1;
     transform: translateY(0);
   }
 
+  /* Hero background */
   .hero-bg {
     background:
-      linear-gradient(rgba(7, 14, 24, 0.52), rgba(7, 14, 24, 0.72)),
-      url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80")
-        center/cover no-repeat;
+      linear-gradient(
+        to bottom,
+        rgba(17, 19, 24, 0.45) 0%,
+        rgba(17, 19, 24, 0.65) 100%
+      ),
+      url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1920&q=85")
+        center / cover no-repeat;
   }
 
+  /* Before/After portfolio cards */
   .before-after-card {
-    @apply relative overflow-hidden rounded-xl cursor-pointer;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: pointer;
   }
   .before-after-card .before-img,
   .before-after-card .after-img {
-    @apply w-full object-cover block;
+    width: 100%;
     height: 240px;
+    object-fit: cover;
+    display: block;
     transition: opacity 0.4s ease;
   }
   .before-after-card .after-img {
-    @apply absolute inset-0;
+    position: absolute;
+    inset: 0;
     opacity: 0;
   }
   .before-after-card:hover .after-img,
@@ -127,52 +200,74 @@ body {
   }
 
   .card-label {
-    @apply absolute bottom-3 left-3 text-sm font-bold text-white;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
   }
   .card-sublabel {
-    @apply text-xs uppercase;
-    letter-spacing: 0.1em;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: var(--gold);
   }
 
+  /* Process step icon */
   .process-step-icon {
-    @apply rounded-full flex items-center justify-center relative mx-auto;
     width: 72px;
     height: 72px;
-    background: rgba(212, 175, 55, 0.1);
-    border: 1.5px solid rgba(212, 175, 55, 0.3);
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.08);
+    border: 1.5px solid rgba(212, 175, 55, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 0 auto;
   }
   .step-num {
-    @apply absolute rounded-full flex items-center justify-center font-extrabold;
+    position: absolute;
     top: -6px;
     right: -6px;
     width: 22px;
     height: 22px;
-    font-size: 0.65rem;
+    border-radius: 50%;
     background: var(--gold);
-    color: var(--navy);
+    color: #111318;
+    font-size: 0.65rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
+  /* Insight number */
   .insight-num {
-    @apply text-xs font-extrabold;
-    min-width: 24px;
+    font-size: 0.7rem;
+    font-weight: 800;
     color: var(--gold);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
+    min-width: 22px;
+    flex-shrink: 0;
   }
 }
 
+/* ── Scrollbar ── */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--navy);
+  background: #111318;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.4);
+  background: rgba(212, 175, 55, 0.35);
   border-radius: 3px;
 }
 
+/* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
